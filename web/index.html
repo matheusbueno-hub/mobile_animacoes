@@ -1,38 +1,115 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  
+  <!-- SEO Personalizado para Meditação -->
+  <meta name="description" content="Encontre o seu equilíbrio e clareza mental com o Medita em Paz. Guias de meditação, mindfulness e sons relaxantes para o seu dia a dia.">
+  <meta name="keywords" content="meditação, mindfulness, paz interior, ansiedade, relaxamento, saúde mental">
+  <meta name="author" content="Medita em Paz">
+
+  <!-- Open Graph para Redes Sociais (WhatsApp, Instagram, Facebook) -->
+  <meta property="og:title" content="Medita em Paz - Sua Pausa Diária">
+  <meta property="og:description" content="Encontre a sua paz interior através de meditações guiadas e práticas de atenção plena.">
+  <meta property="og:image" content="icons/Icon-512.png">
+  <meta property="og:type" content="website">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="medita_em_paz">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Medita em Paz">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>Medita em Paz</title>
+  <title>Medita em Paz - Mindfulness e Equilíbrio</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- Google Fonts para um visual moderno e relaxante -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Estilos da Tela de Carregamento (Splash Screen) -->
+  <style>
+    body {
+      background-color: #F4F7F6; /* Tom verde-oliva bem claro e relaxante */
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .loading-container {
+      text-align: center;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    /* Animação de pulso imitando a respiração */
+    .loading-logo {
+      width: 120px;
+      height: 120px;
+      margin-bottom: 24px;
+      animation: breathe 4s ease-in-out infinite;
+    }
+
+    .loading-text {
+      color: #3A504B; /* Verde escuro zen */
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin: 0;
+    }
+
+    .loading-subtext {
+      color: #7A8B87;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 </head>
 <body>
+  <!-- Tela de loading charmosa que aparece enquanto o Flutter Web inicializa -->
+  <div class="loading-container" id="splash-screen">
+    <!-- Substitua por uma imagem real de lótus ou use o ícone padrão -->
+    <img class="loading-logo" src="icons/Icon-192.png" alt="Medita em Paz Logo" onerror="this.src='https://flaticon.com'">
+    <h1 class="loading-text">Medita em Paz</h1>
+    <p class="loading-subtext">Respire fundo, o seu momento está carregando...</p>
+  </div>
+
+  <script>
+    // Remove a tela de splash assim que o Flutter estiver pronto
+    window.addEventListener('load', function() {
+      var splash = document.getElementById('splash-screen');
+      if (splash) {
+        // Pequeno delay opcional para transição suave
+        setTimeout(function() {
+          splash.style.transition = 'opacity 0.5s ease';
+          splash.style.opacity = '0';
+          setTimeout(function() { splash.remove(); }, 500);
+        }, 1000);
+      }
+    });
+  </script>
+
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

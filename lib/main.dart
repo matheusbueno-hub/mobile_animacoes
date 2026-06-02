@@ -13,7 +13,14 @@ class MeditaEmPazApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Medita em Paz',
-      theme: ThemeData(primarySwatch: Colors.green, useMaterial3: true),
+      theme: ThemeData(
+        useMaterial3: true,
+        fontFamily: 'sans-serif', // Fornece uma leitura limpa
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xff3a504b),
+          background: const Color(0xFFF4F7F6),
+        ),
+      ),
       home: const HomeScreen(),
     );
   }
